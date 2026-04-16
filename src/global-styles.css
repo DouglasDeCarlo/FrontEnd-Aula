@@ -1,0 +1,476 @@
+/* Global Styles for Frontend */
+
+/* From index.css */
+:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  --surface: #f8f7fb;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-hover: #9428e8;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --danger: #ef4444;
+  --danger-bg: rgba(239, 68, 68, 0.1);
+  --shadow-sm: rgba(0, 0, 0, 0.06) 0 2px 6px;
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --shadow-lg:
+    rgba(0, 0, 0, 0.15) 0 20px 40px -8px, rgba(0, 0, 0, 0.08) 0 8px 16px -4px;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #16171d;
+    --surface: #1e1f27;
+    --border: #374151;
+    --code-bg: #1f2937;
+    --accent: #c084fc;
+    --accent-hover: #a855f7;
+    --accent-bg: rgba(192, 132, 252, 0.1);
+    --accent-border: rgba(192, 132, 252, 0.5);
+    --social-bg: rgba(31, 41, 55, 0.5);
+    --danger: #f87171;
+    --danger-bg: rgba(248, 113, 113, 0.1);
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    font-size: 16px;
+  }
+}
+
+/* From App.css */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--sans);
+  line-height: 1.5;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+button {
+  font-family: inherit;
+}
+
+input, textarea, select {
+  font-family: inherit;
+}
+
+/* Navbar Styles */
+nav {
+  width: 100%;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 4px;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+  background-color: color-mix(in srgb, var(--bg) 90%, transparent);
+}
+
+nav a {
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  transition: color 0.2s, background-color 0.2s;
+}
+
+nav a:hover {
+  color: var(--text-h);
+  background-color: var(--surface);
+}
+
+nav a.active {
+  color: var(--accent);
+  background-color: var(--accent-bg);
+}
+
+/* AddNewButton Styles */
+.addNewButton {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  background-color: var(--accent);
+  color: #fff;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 300;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 16px var(--accent-border);
+  transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  user-select: none;
+}
+
+.addNewButton:hover {
+  background-color: var(--accent-hover);
+  transform: scale(1.08);
+  box-shadow: 0 6px 24px var(--accent-border);
+}
+
+.addNewButton-mouse {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  background-color: var(--accent);
+  color: #fff;
+  width: 220px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--sans);
+  cursor: pointer;
+  box-shadow: 0 4px 16px var(--accent-border);
+  animation: slideInFab;
+  user-select: none;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.addNewButton-mouse:hover {
+  background-color: var(--accent-hover);
+  box-shadow: 0 6px 24px var(--accent-border);
+}
+
+@keyframes slideInFab {
+  from {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Form Styles */
+.form {
+  display: flex;
+  flex-direction: column;
+  width: 440px;
+  max-width: 100%;
+}
+
+.form h1 {
+  font-size: 24px;
+  letter-spacing: -0.5px;
+  margin: 0 0 24px;
+  color: var(--text-h);
+}
+
+.form label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-h);
+  margin-bottom: 6px;
+}
+
+.form input {
+  background-color: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-h);
+  padding: 10px 14px;
+  font-size: 15px;
+  font-family: var(--sans);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  margin-bottom: 16px;
+}
+
+.form input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.form input::placeholder {
+  color: var(--text);
+  opacity: 0.5;
+}
+
+.form button {
+  color: #fff;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent);
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.form button:hover {
+  background-color: var(--accent-hover);
+}
+
+.form button:disabled {
+  background-color: var(--text);
+  cursor: not-allowed;
+}
+
+/* Modal Styles */
+.fundo {
+  z-index: 20;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal-content {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.2s ease;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.closeModal {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.closeModal:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Product Styles */
+.product-card {
+  width: 340px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px;
+  position: relative;
+  border-radius: var(--radius-lg);
+  text-align: left;
+  transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.product-card:hover {
+  box-shadow: var(--shadow);
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
+}
+
+.product-card h1 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  padding-right: 56px;
+  letter-spacing: -0.2px;
+}
+
+.product-card h2 {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+
+.product-card h3 {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text);
+  margin: 0;
+  opacity: 0.7;
+}
+
+.product-quantity {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-sm);
+  padding: 2px 6px;
+}
+
+.product-actions {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+}
+
+.product-actions button {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.product-actions button:hover {
+  background-color: var(--surface);
+}
+
+.product-actions button.danger:hover {
+  background-color: var(--danger-bg);
+}
+
+/* HomePage Styles */
+.home-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+}
+
+.home-page h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-h);
+  margin: 0 0 16px;
+  letter-spacing: -0.5px;
+}
+
+.home-page p {
+  font-size: 18px;
+  color: var(--text);
+  margin: 0;
+  max-width: 600px;
+}
+
+/* Layout Styles */
+.layout {
+  min-height: 100vh;
+  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.layout main {
+  flex: 1;
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ProductPage Styles */
+.product-page {
+  padding: 24px;
+}
+
+.product-page h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-h);
+  margin: 0 0 24px;
+  text-align: center;
+}
+
+.Productslist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 24px;
+  justify-items: center;
+}
+
+.product-page-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 80px 24px;
+  color: var(--text);
+  opacity: 0.6;
+  font-size: 15px;
+}
