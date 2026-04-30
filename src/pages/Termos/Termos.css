@@ -1,0 +1,63 @@
+.terms-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg);
+    padding: 20px;
+}
+
+.terms-card {
+    max-width: 700px;
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 30px;
+    box-shadow: var(--shadow-lg);
+    color: var(--text);
+}
+
+.terms-title {
+    font-size: 26px;
+    color: var(--text-h);
+    margin-bottom: 5px;
+}
+
+.terms-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.terms-section {
+    margin-bottom: 20px;
+}
+
+.terms-section h2 {
+    font-size: 16px;
+    color: var(--accent);
+    margin-bottom: 6px;
+}
+
+.terms-section p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text);
+}
+
+.terms-button {
+    margin-top: 20px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.terms-button:hover {
+    background: var(--accent-light);
+}

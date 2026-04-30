@@ -1,0 +1,118 @@
+.login-container {
+    width: 100%;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.login-icon {
+    font-size: 30px;
+}
+
+.login-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-h);
+}
+
+.login-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* INPUTS reutilizam estilo do register */
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.forgot-link {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.forgot-link:hover {
+    color: var(--accent-light);
+}
+
+/* BOTÃO */
+.login-button {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-light));
+    border: none;
+    border-radius: var(--radius-sm);
+    color: var(--bg);
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.login-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* SOCIAL */
+.social-divider {
+    display: flex;
+    align-items: center;
+    margin: 15px 0;
+}
+
+.divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+.divider-text {
+    margin: 0 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.social-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.social-button {
+    flex: 1;
+    padding: 8px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-secondary);
+    color: var(--text);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.social-button:hover {
+    border-color: var(--accent);
+    background: var(--accent-bg);
+}
+
+/* LINK */
+.register-link {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.register-link-button {
+    background: none;
+    border: none;
+    color: var(--accent);
+    cursor: pointer;
+}

@@ -148,10 +148,12 @@ function Navbar() {
 
           {/* Menu Usuário */}
           <div className="user-menu">
+          <NavLink to="/auth" className="navbar-action">
             <button className="user-button">
-              <span className="user-avatar">M</span>
-              <span className="user-name">Maria</span>
+              <span className="user-avatar">D</span>
+              <span className="user-name">Douglas</span>
             </button>
+          </NavLink>
           </div>
         </div>
       </div>
