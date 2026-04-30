@@ -13,7 +13,7 @@ function ProductPage() {
   const [products, setProducts] = useState([]);
   const pegarTodasAsProductsDaApi = () => {
     axios
-      .get("http://localhost:4444/products")
+      .get("http://localhost:4444/products/")
       .then((res) => {
         // console.log(res)
         // console.log(res.data)
@@ -40,7 +40,7 @@ function ProductPage() {
     await axios
       .delete(`http://localhost:4444/products/delete-product/${id}`)
       .then((res) => {
-        // console.log(res)
+        console.log(res)
         // console.log(res.data)
         setProducts(products.filter((n) => n._id !== id));
         // pegarTodasAsProductsDaApi()

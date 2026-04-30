@@ -1,0 +1,59 @@
+import React, { useState } from 'react'
+import "./AuthPage.css"
+import axios from "axios"
+import LoginForm from '../../components/LoginForm/LoginForm'
+import RegisterForm from '../../components/RegisterForm/RegisterForm'
+
+function AuthPage() {
+  const [registerPage, setRegisterPage] = useState(true)
+
+  async function registerHook(data) {
+    try {
+      const response = await axios.post("http://localhost:4444/auth/register", data)
+
+      if (response.status === 200) {
+        console.log(response)
+      }
+
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+  async function loginHook(data) {
+    try {
+      const response = await axios.post("http://localhost:4444/auth/login", data)
+
+      if (response.status === 200) {
+        console.log(response)
+      }
+
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+  return (
+    <div className="auth-container">
+      <div className="auth-card">
+        {registerPage ? (
+          <div>
+            <RegisterForm registerHook={registerHook} />
+            <p className="switch-text" onClick={() => setRegisterPage(false)}>
+              Já tem conta? Ir para login
+            </p>
+          </div>
+        ) : (
+          <div>
+            <LoginForm loginHook={loginHook} />
+            <p className="switch-text" onClick={() => setRegisterPage(true)}>
+              Não tem conta? Ir para registro
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export default AuthPage
