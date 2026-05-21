@@ -7,13 +7,15 @@ function Form(props) {
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState("");
   const [releaseDate, setReleaseDate] = useState("");
+  const [imageUrl, setImageUrl] = useState("");
+  const [type, setType] = useState("outros");
 
   const CadastrarProduct = () => {
     let id = undefined;
     if (props.editingProduct) {
       id = props.editingProduct._id;
     }
-    props.createProduct(name, mark, color, description, price, releaseDate, id);
+    props.createProduct(name, mark, color, description, price, releaseDate, id, imageUrl, type);
     props.fecharOModal();
   };
   useEffect(() => {
@@ -28,6 +30,8 @@ function Form(props) {
           ? props.editingProduct.releaseDate.slice(0, 10)
           : ""
       );
+      setImageUrl(props.editingProduct.imageUrl || "");
+      setType(props.editingProduct.type || "outros");
     }
   }, []);
   return (
@@ -88,6 +92,24 @@ function Form(props) {
         name="releaseDate"
         id="releaseDate"
       />
+      <label htmlFor="type">Tipo</label>
+      <select id="type" name="type" value={type} onChange={(e) => setType(e.target.value)}>
+        <option value="masculino">Masculino</option>
+        <option value="feminino">Feminino</option>
+        <option value="outros">Outros</option>
+      </select>
+      <label htmlFor="imageUrl">URL da imagem</label>
+      <input
+        value={imageUrl}
+        type="url"
+        onChange={(e) => setImageUrl(e.target.value)}
+        placeholder="https://exemplo.com/imagem.jpg"
+        name="imageUrl"
+        id="imageUrl"
+      />
+      {imageUrl && (
+        <img src={imageUrl} alt="Preview" style={{ width: "100%", maxHeight: "200px", objectFit: "contain", marginTop: "8px" }} />
+      )}
       <button>{props.editingProduct ? "Editar" : "Criar"} produto.</button>
     </form>
   );

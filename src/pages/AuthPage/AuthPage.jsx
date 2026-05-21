@@ -1,105 +1,65 @@
 import React from 'react'
 import "./Authpage.css"
-import Axios from "axios"
+import axios from "axios"
 import { useState } from 'react'
 import LoginForm from '../../components/LoginForm/LoginForm'
 import RegisterForm from '../../components/RegisterForm/RegisterForm'
+import { useNavigate } from 'react-router-dom'
 
 
 function AuthPage() {
-    const [registerPage, setRegisterPage] = useState(true)
-    const [loading, setLoading] = useState(false)
-    const [error, setError] = useState('')
-    const [success, setSuccess] = useState('')
+  const navigate = useNavigate()
+  const [registerPage, setRegisterPage] = useState(true)
 
-    async function registerHook(data) {
-        setLoading(true)
-        setError('')
-        setSuccess('')
+  async function registerHook(data) {
+    try {
+      const response = await axios.post("http://localhost:4444/auth/register", data)
 
-        try {
-            const response = await Axios.post("http://localhost:4444/auth/register", data)
+      if (response.status === 200) {
+        console.log(response)
+      }
 
-            if (response.status === 200) {
-                console.log(response.data)
-                setSuccess('Registro realizado com sucesso!')
-                setTimeout(() => {
-                    setRegisterPage(false)
-                    setSuccess('')
-                }, 2000)
-            }
-        } catch (error) {
-            console.error("Erro ao registrar:", error)
-            setError(error.response?.data?.message || 'Erro ao registrar. Tente novamente.')
-        } finally {
-            setLoading(false)
-        }
+    } catch (error) {
+      console.error(error)
     }
+  }
 
-    async function loginHook(data) {
-        setLoading(true)
-        setError('')
-        setSuccess('')
+  async function loginHook(data) {
+    try {
+      const response = await axios.post("http://localhost:4444/auth/login", data)
 
-        try {
-            const response = await Axios.post("http://localhost:4444/auth/login", data)
+      if (response.status === 200) {
+        localStorage.setItem("token", response.data.token)
+        window.dispatchEvent(new Event("storage"))
+        navigate("/products")
+      }
 
-            if (response.status === 200) {
-                console.log(response.data)
-                setSuccess('Login realizado com sucesso!')
-                // Aqui você pode redirecionar o usuário ou salvar o token
-                // localStorage.setItem('token', response.data.token)
-            }
-        } catch (error) {
-            console.error("Erro ao logar:", error)
-            setError(error.response?.data?.message || 'Erro ao fazer login. Verifique suas credenciais.')
-        } finally {
-            setLoading(false)
-        }
+    } catch (error) {
+      console.error(error)
     }
+  }
 
-    return (
-        <div className="auth-container">
-            <div className="auth-card">
-                {error && <div className="error-message">{error}</div>}
-                {success && <div className="success-message">{success}</div>}
-
-                {registerPage ? (
-                    <>
-                        <h2 className="auth-title">Criar Conta</h2>
-                        <p className="auth-subtitle">Preencha os dados abaixo para se registrar</p>
-                        <RegisterForm registerHook={registerHook} isRegister={false} loading={loading} />
-
-                        <div className="toggle-button">
-                            <span>Já tem uma conta? </span>
-                            <span
-                                className="toggle-link"
-                                onClick={() => setRegisterPage(false)}
-                            >
-                                Faça login
-                            </span>
-                        </div>
-                    </>
-                ) : (
-                    <>
-                        <h2 className="auth-title">Bem-vindo de volta</h2>
-                        <p className="auth-subtitle">Faça login para continuar</p>
-                        <LoginForm loginHook={registerHook} isRegister={true} loading={loading} />
-
-                        <div className="toggle-button">
-                            <span>Não tem uma conta? </span>
-                            <span
-                                className="toggle-link"
-                                onClick={() => setRegisterPage(true)}
-                            >
-                                Registre-se
-                            </span>
-                        </div>
-                    </>
-                )}
-            </div>
-        </div>
-    )
+  return (
+    <div className="auth-container">
+      <div className="auth-card">
+        {registerPage ? (
+          <div>
+            <RegisterForm registerHook={registerHook} />
+            <p className="switch-text" onClick={() => setRegisterPage(false)}>
+              Já tem conta? Ir para login
+            </p>
+          </div>
+        ) : (
+          <div>
+            <LoginForm loginHook={loginHook} />
+            <p className="switch-text" onClick={() => setRegisterPage(true)}>
+              Não tem conta? Ir para registro
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  )
 }
 
 export default AuthPage
