@@ -11,6 +11,8 @@ function ProductPage() {
   const [showModal, setShowModal] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null);
   const [products, setProducts] = useState([]);
+  const [filter, setFilter] = useState("todos");
+
   const pegarTodasAsProductsDaApi = () => {
     axios
       .get("http://localhost:4444/products/")
@@ -21,7 +23,9 @@ function ProductPage() {
       })
       .catch((err) => console.log("erro ao pegar os dados da api", err));
   };
-  const createProduct = async (name, mark, color, description, price, releaseDate) => {
+
+  const createProduct = async (name, mark, color, description, price, releaseDate, id, imageUrl, type) => {
+    const token = localStorage.getItem("token")
     await axios
       .post("http://localhost:4444/products/create-product", {
         name,
@@ -29,16 +33,20 @@ function ProductPage() {
         color,
         description,
         price,
+        imageUrl: imageUrl || undefined,
+        type: type || undefined,
         releaseDate: releaseDate || undefined,
-      })
+      }, { headers: { authorization: token } })
       .then((res) => {
         setProducts([...products, res.data.data]);
       })
       .catch((err) => console.log("erro ao pegar os dados da api", err));
   };
+
   const deleteProduct = async (id) => {
+    const token = localStorage.getItem("token")
     await axios
-      .delete(`http://localhost:4444/products/delete-product/${id}`)
+      .delete(`http://localhost:4444/products/delete-product/${id}`, { headers: { authorization: token } })
       .then((res) => {
         console.log(res)
         // console.log(res.data)
@@ -48,7 +56,8 @@ function ProductPage() {
       .catch((err) => console.log("erro ao pegar os dados da api", err));
   };
 
-  const editProduct = (name, mark, color, description, price, releaseDate, id) => {
+  const editProduct = (name, mark, color, description, price, releaseDate, id, imageUrl, type) => {
+    const token = localStorage.getItem("token")
     axios
       .put(`http://localhost:4444/products/edit-product`, {
         name,
@@ -56,9 +65,11 @@ function ProductPage() {
         color,
         description,
         price,
+        imageUrl: imageUrl || undefined,
+        type: type || undefined,
         releaseDate: releaseDate || undefined,
         _id: id,
-      })
+      }, { headers: { authorization: token } })
       .then((res) => {
         // console.log(res)
         // console.log(res.data)
@@ -87,6 +98,8 @@ function ProductPage() {
   // function abrirOModal(){
   //   setShowModal(true)
   // }
+  const filteredProducts = filter === "todos" ? products: products.filter((p) => p.type === filter);
+
   return (
     <div className="product-page">
       <AddNewButton abrirOModal={mudarModal} />
@@ -100,8 +113,19 @@ function ProductPage() {
           fecharOModal={() => setEditingProduct(null)}
         />
       ) : null}
+      <div className="product-filter">
+        {["todos", "masculino", "feminino", "outros"].map((opt) => (
+          <button
+            key={opt}
+            onClick={() => setFilter(opt)}
+            className={filter === opt ? "filter-btn active" : "filter-btn"}
+          >
+            {opt.charAt(0).toUpperCase() + opt.slice(1)}
+          </button>
+        ))}
+      </div>
       <div className="Productslist">
-        {products.map((n) => (
+        {filteredProducts.map((n) => (
           <Product
             {...n}
             deleteProduct={deleteProduct}

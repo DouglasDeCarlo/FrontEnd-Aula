@@ -3,8 +3,9 @@ import "./AuthPage.css"
 import axios from "axios"
 import LoginForm from '../../components/LoginForm/LoginForm'
 import RegisterForm from '../../components/RegisterForm/RegisterForm'
-
+import { useNavigate } from 'react-router-dom'
 function AuthPage() {
+  const navigate = useNavigate()
   const [registerPage, setRegisterPage] = useState(true)
 
   async function registerHook(data) {
@@ -25,7 +26,9 @@ function AuthPage() {
       const response = await axios.post("http://localhost:4444/auth/login", data)
 
       if (response.status === 200) {
-        console.log(response)
+        localStorage.setItem("token", response.data.token)
+        window.dispatchEvent(new Event("storage"))
+        navigate("/products")
       }
 
     } catch (error) {
@@ -56,4 +59,4 @@ function AuthPage() {
   )
 }
 
-export default AuthPage
+export default AuthPage;

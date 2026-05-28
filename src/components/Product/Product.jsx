@@ -5,6 +5,9 @@ import {AiTwotoneEdit, AiFillDelete} from "react-icons/ai";
 function Product(props) {
   return (
     <div className="product-card">
+      {props.imageUrl && (
+        <img src={props.imageUrl} alt={props.name} style={{ width: "100%", maxHeight: "180px", objectFit: "cover", borderRadius: "8px", marginBottom: "8px" }} />
+      )}
       <h1>{props.name}</h1>
       <p><strong>Marca:</strong> {props.mark}</p>
       <p><strong>Cor:</strong> {props.color}</p>

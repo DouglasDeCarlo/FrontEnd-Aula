@@ -30,7 +30,3 @@ nav a:hover {
   background-color: var(--surface);
 }
 
-nav a.active {
-  color: var(--accent);
-  background-color: var(--accent-bg);
-}
