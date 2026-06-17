@@ -3,64 +3,63 @@
   flex-direction: column;
   width: 440px;
   max-width: 100%;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
 }
 
 .form h1 {
-  font-size: 24px;
-  letter-spacing: -0.5px;
-  margin: 0 0 24px;
+  font-size: 22px;
+  margin-bottom: 20px;
   color: var(--text-h);
 }
 
 .form label {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-h);
-  margin-bottom: 6px;
+  font-size: 13px;
+  margin: 6px 0;
+  opacity: 0.85;
 }
 
-.form input {
+.form input,
+.form select {
   background-color: var(--bg);
   border: 1.5px solid var(--border);
   border-radius: var(--radius-sm);
-  color: var(--text-h);
-  padding: 10px 14px;
-  font-size: 15px;
-  font-family: var(--sans);
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-  margin-bottom: 16px;
+  padding: 10px 12px;
+  font-size: 14px;
+  margin-bottom: 12px;
+  transition: 0.2s;
 }
 
-.form input:focus {
+.form input:focus,
+.form select:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-bg);
 }
 
-.form input::placeholder {
-  color: var(--text);
-  opacity: 0.5;
+.preview {
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  margin-top: 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
 }
 
 .form button {
-  color: #fff;
+  margin-top: 12px;
   height: 44px;
-  border-radius: var(--radius-full);
-  background-color: var(--accent);
+  border-radius: 999px;
   border: none;
-  font-size: 15px;
+  background: var(--accent);
+  color: #fff;
   font-weight: 600;
-  font-family: var(--sans);
-  margin-top: 8px;
   cursor: pointer;
-  transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+  transition: 0.2s;
 }
 
 .form button:hover {
-  background-color: var(--accent-hover);
-  box-shadow: 0 4px 12px var(--accent-border);
-}
-
-.form button:active {
-  transform: scale(0.98);
+  transform: translateY(-1px);
+  background: var(--accent-hover);
 }

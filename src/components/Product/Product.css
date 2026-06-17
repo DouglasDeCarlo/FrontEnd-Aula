@@ -2,95 +2,101 @@
   width: 340px;
   background-color: var(--surface);
   border: 1px solid var(--border);
-  padding: 20px;
-  position: relative;
   border-radius: var(--radius-lg);
-  text-align: left;
-  transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+  padding: 18px;
+  position: relative;
+
+  transition: 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .product-card:hover {
+  transform: translateY(-3px);
   box-shadow: var(--shadow);
   border-color: var(--accent-border);
-  transform: translateY(-2px);
+}
+
+.product-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 8px;
 }
 
 .product-card h1 {
   font-size: 18px;
   font-weight: 600;
-  margin: 0 0 6px;
-  padding-right: 56px;
-  letter-spacing: -0.2px;
-}
-
-.product-card h2 {
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--text);
-  margin: 0 0 12px;
-}
-
-.product-card h3 {
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--text);
   margin: 0;
-  opacity: 0.7;
 }
 
-.product-quantity {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
+.meta {
   font-size: 13px;
-  font-weight: 500;
+  color: var(--text);
+  opacity: 0.85;
+  margin: 0;
+}
+
+.description {
+  font-size: 13px;
+  color: var(--text);
+  opacity: 0.75;
+  margin: 4px 0;
+}
+
+.price {
+  font-size: 16px;
+  font-weight: 700;
   color: var(--accent);
-  background: var(--accent-bg);
-  border: 1px solid var(--accent-border);
-  border-radius: var(--radius-sm);
-  padding: 2px 8px;
-  margin-bottom: 12px;
+  margin-top: 4px;
 }
 
-.Productslist {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 16px;
-  padding: 24px;
-  justify-content: flex-start;
+.date {
+  font-size: 12px;
+  opacity: 0.6;
 }
 
-#icons {
+.icons {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 12px;
+  right: 12px;
   display: flex;
-  gap: 6px;
+  gap: 8px;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+
+  border: none;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.05);
+
+  display: flex;
   align-items: center;
-}
+  justify-content: center;
 
-#icons svg {
-  width: 20px;
-  height: 20px;
   cursor: pointer;
-  opacity: 0.5;
-  transition: opacity 0.2s, color 0.2s;
+  transition: 0.2s;
 }
 
-#icons svg:first-child {
-  color: var(--text-h);
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
 }
 
-#icons svg:first-child:hover {
-  opacity: 1;
+.icon-btn:hover {
+  transform: scale(1.05);
+}
+
+.icon-btn.edit:hover {
+  background: var(--accent-bg);
   color: var(--accent);
 }
 
-#icons svg:last-child {
+.icon-btn.delete:hover {
+  background: rgba(255, 0, 0, 0.08);
   color: var(--danger);
-}
-
-#icons svg:last-child:hover {
-  opacity: 1;
 }

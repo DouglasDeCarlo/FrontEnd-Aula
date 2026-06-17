@@ -1,5 +1,6 @@
-import React, {useEffect, useState} from "react";
+import React, { useEffect, useState } from "react";
 import "./Form.css";
+
 function Form(props) {
   const [name, setName] = useState("");
   const [mark, setMark] = useState("");
@@ -10,107 +11,86 @@ function Form(props) {
   const [imageUrl, setImageUrl] = useState("");
   const [type, setType] = useState("outros");
 
-  const CadastrarProduct = () => {
-    let id = undefined;
-    if (props.editingProduct) {
-      id = props.editingProduct._id;
-    }
-    props.createProduct(name, mark, color, description, price, releaseDate, id, imageUrl, type);
+  useEffect(() => {
+    if (!props.editingProduct) return;
+
+    const p = props.editingProduct;
+
+    setName(p.name || "");
+    setMark(p.mark || "");
+    setColor(p.color || "");
+    setDescription(p.description || "");
+    setPrice(p.price || "");
+    setReleaseDate(p.releaseDate ? p.releaseDate.slice(0, 10) : "");
+    setImageUrl(p.imageUrl || "");
+    setType(p.type || "outros");
+  }, [props.editingProduct]);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const id = props.editingProduct?._id;
+
+    props.createProduct(
+      name,
+      mark,
+      color,
+      description,
+      price,
+      releaseDate,
+      id,
+      imageUrl,
+      type
+    );
+
     props.fecharOModal();
   };
-  useEffect(() => {
-    if (props.editingProduct) {
-      setName(props.editingProduct.name || "");
-      setMark(props.editingProduct.mark || "");
-      setColor(props.editingProduct.color || "");
-      setDescription(props.editingProduct.description || "");
-      setPrice(props.editingProduct.price || "");
-      setReleaseDate(
-        props.editingProduct.releaseDate
-          ? props.editingProduct.releaseDate.slice(0, 10)
-          : ""
-      );
-      setImageUrl(props.editingProduct.imageUrl || "");
-      setType(props.editingProduct.type || "outros");
-    }
-  }, []);
+
+  const isEditing = !!props.editingProduct;
+
   return (
-    <form onSubmit={CadastrarProduct} className={"form"}>
-      <h1>{props.editingProduct ? "Editar" : "Adicionar"} Produto</h1>
-      <label htmlFor="name">Nome</label>
-      <input
-        type="text"
-        placeholder="Nome do produto"
-        name="name"
-        id="name"
-        onChange={(e) => setName(e.target.value)}
-        value={name}
-      />
-      <label htmlFor="mark">Marca</label>
-      <input
-        type="text"
-        placeholder="Marca do produto"
-        name="mark"
-        id="mark"
-        onChange={(e) => setMark(e.target.value)}
-        value={mark}
-      />
-      <label htmlFor="color">Cor</label>
-      <input
-        type="text"
-        placeholder="Cor do produto"
-        name="color"
-        id="color"
-        onChange={(e) => setColor(e.target.value)}
-        value={color}
-      />
-      <label htmlFor="description">Descrição</label>
-      <input
-        value={description}
-        type="text"
-        onChange={(e) => setDescription(e.target.value)}
-        placeholder="Descrição do produto"
-        name="description"
-        id="description"
-      />
-      <label htmlFor="price">Preço</label>
-      <input
-        value={price}
-        type="number"
-        min="0"
-        step="0.01"
-        onChange={(e) => setPrice(e.target.value)}
-        placeholder="Preço do produto"
-        name="price"
-        id="price"
-      />
-      <label htmlFor="releaseDate">Data de lançamento</label>
-      <input
-        value={releaseDate}
-        type="date"
-        onChange={(e) => setReleaseDate(e.target.value)}
-        name="releaseDate"
-        id="releaseDate"
-      />
-      <label htmlFor="type">Tipo</label>
-      <select id="type" name="type" value={type} onChange={(e) => setType(e.target.value)}>
+    <form onSubmit={handleSubmit} className="form">
+      <h1>{isEditing ? "Editar" : "Adicionar"} Produto</h1>
+
+      <label>Nome</label>
+      <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Nome do produto" />
+
+      <label>Marca</label>
+      <input value={mark} onChange={(e) => setMark(e.target.value)} placeholder="Marca do produto" />
+
+      <label>Cor</label>
+      <input value={color} onChange={(e) => setColor(e.target.value)} placeholder="Cor do produto" />
+
+      <label>Descrição</label>
+      <input value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Descrição" />
+
+      <label>Preço</label>
+      <input type="number" min="0" step="0.01" value={price} onChange={(e) => setPrice(e.target.value)} />
+
+      <label>Data de lançamento</label>
+      <input type="date" value={releaseDate} onChange={(e) => setReleaseDate(e.target.value)} />
+
+      <label>Tipo</label>
+      <select value={type} onChange={(e) => setType(e.target.value)}>
         <option value="masculino">Masculino</option>
         <option value="feminino">Feminino</option>
         <option value="outros">Outros</option>
       </select>
-      <label htmlFor="imageUrl">URL da imagem</label>
-      <input
-        value={imageUrl}
-        type="url"
-        onChange={(e) => setImageUrl(e.target.value)}
-        placeholder="https://exemplo.com/imagem.jpg"
-        name="imageUrl"
-        id="imageUrl"
-      />
+
+      <label>Imagem (URL)</label>
+      <input value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} />
+
       {imageUrl && (
-        <img src={imageUrl} alt="Preview" style={{ width: "100%", maxHeight: "200px", objectFit: "contain", marginTop: "8px" }} />
+        <img
+          src={imageUrl}
+          alt="Preview"
+          className="preview"
+        />
       )}
-      <button>{props.editingProduct ? "Editar" : "Criar"} produto.</button>
+
+      <button type="submit">
+        {isEditing ? "Salvar mudanças" : "Criar produto"}
+      </button>
     </form>
   );
 }

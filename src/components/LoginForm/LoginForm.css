@@ -1,44 +1,58 @@
-/* LoginForm.css */
-h1 {
-  text-align: center;
-  color: #333333;
-  margin-bottom: 24px;
-  font-size: 24px;
+.login-container {
+  width: 320px;
+  margin: 0 auto;
+  padding: 24px;
 }
 
-form {
+.login-container h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+.login-form {
   display: flex;
   flex-direction: column;
-  gap: 16px; /* Espaçamento entre os inputs */
+  gap: 14px;
 }
 
-input {
-  padding: 14px;
-  border: 1px solid #cccccc;
-  border-radius: 6px;
-  font-size: 16px;
+.login-form input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
   outline: none;
-  transition: border-color 0.3s ease;
+  transition: 0.2s;
 }
 
-input:focus {
-  border-color: #007bff; /* Destaca o input ao clicar */
-  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+.login-form input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
 }
 
-button {
-  padding: 14px;
-  background-color: #007bff;
-  color: #ffffff;
+.login-form button {
+  padding: 12px;
+  background: #007bff;
+  color: #fff;
   border: none;
-  border-radius: 6px;
-  font-size: 16px;
-  font-weight: bold;
+  border-radius: 8px;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.3s ease;
-  margin-top: 8px;
+  transition: 0.2s;
 }
 
-button:hover {
-  background-color: #0056b3;
+.login-form button:hover {
+  background: #0056b3;
+}
+
+.login-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #ff3b3b;
+  font-size: 13px;
+  margin-top: -6px;
 }
